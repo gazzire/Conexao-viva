@@ -16,7 +16,7 @@ import tempfile
 import unicodedata
 from datetime import datetime
 
-VERSAO = "1.0.0"
+VERSAO = "1.0.1"
 
 CONEXOES_PADRAO = {
     "portoes": [
