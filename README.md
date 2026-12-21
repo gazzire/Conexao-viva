@@ -1,4 +1,4 @@
-![Conexão Viva](capa-conexao.png)
+![Conexão Viva](capa-conexao.gif)
 
 # Conexão Viva
 
