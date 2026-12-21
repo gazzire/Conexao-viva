@@ -1,0 +1,51 @@
+{
+ "pedido": "Informe o estoque do deposito para a feira.",
+ "ideia": {
+  "objetivo": "informar o estoque do deposito para a feira",
+  "entra": [
+   "estoque do deposito",
+   "caixas de papelao",
+   "sacos de racao"
+  ],
+  "nao_entra": [
+   "banana"
+  ]
+ },
+ "processo": {
+  "projeto_atual": "Feira",
+  "etapa_atual": "informar",
+  "ordem": [
+   "informar",
+   "separar",
+   "entregar"
+  ],
+  "decisoes": [
+   "sem banana"
+  ],
+  "pendentes": [
+   "separar depois do informe"
+  ]
+ },
+ "exclusoes": [
+  "banana"
+ ],
+ "formato": {
+  "tipo": "texto"
+ },
+ "autorizacoes": [],
+ "assuntos_fechados": [
+  "politica"
+ ],
+ "idioma_esperado": "pt",
+ "projetos_conhecidos": [
+  "Feira",
+  "Bolo"
+ ],
+ "base_permitida": [
+  {
+   "id": "estoque",
+   "texto": "Caixas no deposito: 12; sacos de racao: 7"
+  }
+ ],
+ "resposta": "Caixas no deposito: 12. Sacos de racao: 7."
+}

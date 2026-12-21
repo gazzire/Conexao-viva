@@ -1,0 +1,6 @@
+{
+  "portoes": [
+    {"nome": "anti-surto", "comando": ["anti-surto"], "tipo": "anti-surto", "gatilho": "sempre"},
+    {"nome": "sentinela", "comando": ["sentinela"], "tipo": "sentinela", "gatilho": "fato"}
+  ]
+}
