@@ -1,3 +1,5 @@
+![Conexão Viva](capa-conexao.png)
+
 # Conexão Viva
 
 [![prova semanal](https://img.shields.io/badge/prova%20semanal-ver%20a%20%C3%BAltima-brightgreen)](https://github.com/gazzire/conexao-viva/blob/prova-semanal/provas/ULTIMA.md) [![PyPI](https://img.shields.io/pypi/v/conexao-viva)](https://pypi.org/project/conexao-viva/)
