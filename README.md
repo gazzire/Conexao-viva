@@ -1,6 +1,14 @@
 # Conexão Viva
 
-Interligador de aplicativos. A Conexão Viva passa a resposta pelos portões declarados e entrega um veredito só: SAIU ou VOLTA, com o nome do portão que segurou e a instrução de refazer mínima.
+[![prova semanal](https://img.shields.io/badge/prova%20semanal-ver%20a%20%C3%BAltima-brightgreen)](https://github.com/gazzire/conexao-viva/blob/prova-semanal/provas/ULTIMA.md) [![PyPI](https://img.shields.io/pypi/v/conexao-viva)](https://pypi.org/project/conexao-viva/)
+
+Interligador de aplicativos.
+
+```
+pip install conexao-viva
+```
+
+Toda segunda-feira uma prova datada roda contra o código real e fica publicada neste repositório: [última prova semanal](https://github.com/gazzire/conexao-viva/blob/prova-semanal/provas/ULTIMA.md). Se algo quebrar, a prova diz FALHOU em público. A Conexão Viva passa a resposta pelos portões declarados e entrega um veredito só: SAIU ou VOLTA, com o nome do portão que segurou e a instrução de refazer mínima.
 
 Os aplicativos continuam separados. Nenhum portão importa o outro, nenhum conhece o outro por dentro. O cruzamento acontece só por veredito em arquivo, e quem faz a travessia é a Conexão Viva.
 
