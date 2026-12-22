@@ -186,6 +186,39 @@ def _numeros_da_resposta(resposta):
     return numeros
 
 
+_MESES = "janeiro|fevereiro|mar[cç]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro"
+RE_VALOR = re.compile(
+    r"(?P<data>\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{1,2} de (?:%s) de \d{4}\b)"
+    r"|(?P<simbolo>R\$\s*)?(?P<numero>\d+(?:[.,]\d+)*)(?P<sufixo>%%|[a-z]{1,3}\b)?" % _MESES, re.IGNORECASE)
+
+
+def _provas_da_frase(frase, usados):
+    """Segmentos rotulo: valor de uma frase que a base ja sustentou.
+
+    O rotulo usa so palavras da propria frase e cresce ate ser unico, porque
+    a Sentinela recusa rotulo repetido ou que a frase nao diga.
+    """
+    provas = []
+    for m in RE_VALOR.finditer(frase):
+        palavras = re.findall(r"[a-z]+", normalizar(RE_VALOR.sub(" ", frase[:m.start()])))
+        depois = re.findall(r"[a-z]+", normalizar(RE_VALOR.sub(" ", frase[m.end():])))
+        rotulo = ""
+        for tamanho in range(3, len(palavras) + 4):
+            rotulo = " ".join(palavras[-tamanho:] or depois[:tamanho])
+            if rotulo and rotulo not in usados:
+                break
+        usados.add(rotulo)
+        # As palavras logo depois do valor seguem junto: a Sentinela confere a unidade.
+        cauda = re.match(r"[A-Za-zÀ-ÿ ]*", frase[m.end("data") if m.group("data") else m.end("numero"):]).group().rstrip()
+        if m.group("data"):
+            # A Sentinela confere a data inteira a partir do dia e do ano.
+            for parte in {re.findall(r"\d+", m.group("data"))[0], re.findall(r"\d+", m.group("data"))[-1]}:
+                provas.append((rotulo, parte, m.group("data")))
+            continue
+        provas.append((rotulo, m.group("numero"), ("R$ " if m.group("simbolo") else "") + m.group("numero") + cauda))
+    return provas
+
+
 def montar_pacote_sentinela(pacote, veredito_anti):
     """Monta o pacote da Sentinela a partir do pacote original e do
     veredito do Anti Surto. Numero sem rotulo que case com a base
@@ -226,6 +259,25 @@ def montar_pacote_sentinela(pacote, veredito_anti):
         })
     ids_evidencias = [e["id"] for e in evidencias]
 
+    sustentadas = (veredito_anti or {}).get("frases_sustentadas")
+    if sustentadas:
+        # O Anti Surto apontou as frases que a base sustenta. Cada numero delas
+        # vai com o proprio rotulo; frase fora da lista segue sem prova e a
+        # Sentinela segura.
+        usados = set()
+        # Conferencia propria: cada numero da frase precisa estar escrito na base.
+        numeros_base = {n for item in base for n in re.findall(
+            r"\d+(?:[.,]\d+)*", str(item.get("texto", "")) if isinstance(item, dict) else str(item))}
+        provas = [(str(frase), p) for frase in sustentadas
+                  if set(re.findall(r"\d+(?:[.,]\d+)*", str(frase))) <= numeros_base
+                  for p in _provas_da_frase(str(frase), usados)]
+        if provas:
+            return _pacote_sentinela(pacote, hora, [dict(
+                evidencias[0], id="ev_sustentada",
+                trecho="; ".join(dict.fromkeys("%s: %s" % (rotulo, trecho) for _, (rotulo, _, trecho) in provas)))],
+                [{"texto": frase, "valor": valor, "classe": "A", "evidencias": ["ev_sustentada"],
+                  "tipo": "historico", "ancora": rotulo} for frase, (rotulo, valor, _) in provas])
+
     afirmacoes = []
     for afirmacao in (veredito_anti or {}).get("afirmacoes") or []:
         if afirmacao.get("grau") == "total":
@@ -250,6 +302,10 @@ def montar_pacote_sentinela(pacote, veredito_anti):
                 "ancora": rotulo,
             })
 
+    return _pacote_sentinela(pacote, hora, evidencias, afirmacoes)
+
+
+def _pacote_sentinela(pacote, hora, evidencias, afirmacoes):
     autorizacoes = []
     for aut in pacote.get("autorizacoes") or []:
         if isinstance(aut, dict):

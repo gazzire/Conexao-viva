@@ -1,0 +1,61 @@
+name: Testes
+
+# Roda a cada mudanca no codigo e quando o dono da o start (Run workflow).
+# No start, a prova datada e publicada no ramo prova-semanal. Sem relogio.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: testes-${{ github.ref }}
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Portoes na mesma versao do codigo
+        run: |
+          git clone --depth 1 https://github.com/gazzire/anti-surto ../anti-surto
+          git clone --depth 1 https://github.com/gazzire/auditoria-sentinela ../auditoria-sentinela
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rodar os testes
+        id: testes
+        run: |
+          set -o pipefail
+          python testes_conexao_viva.py 2>&1 | tee saida.txt
+      - name: Publicar a prova datada
+        if: always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        env:
+          SITUACAO: ${{ steps.testes.outcome == 'success' && 'FUNCIONANDO' || 'FALHOU' }}
+        run: |
+          hora=$(TZ=America/Sao_Paulo date '+%Y-%m-%d, %H:%M')
+          {
+            echo "# Prova de Conexao Viva: $SITUACAO"
+            echo
+            echo "Data: $hora (horario de Brasilia)."
+            echo "Codigo provado: commit \`$GITHUB_SHA\` do main."
+            echo "Execucao: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo '```'
+            tail -4 saida.txt
+            echo '```'
+          } > /tmp/ULTIMA.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin prova-semanal
+          git checkout -B prova-semanal origin/prova-semanal
+          mkdir -p provas
+          cp /tmp/ULTIMA.md provas/ULTIMA.md
+          cp /tmp/ULTIMA.md "provas/$(TZ=America/Sao_Paulo date '+%Y-%m-%d-%H%M').md"
+          git add provas
+          git commit -m "Prova datada: $SITUACAO"
+          git push origin prova-semanal
