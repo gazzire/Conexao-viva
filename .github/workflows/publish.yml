@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar os portoes da suite
-        run: python -m pip install "anti-surto>=1.0" "auditoria-sentinela>=2.3"
+        run: python -m pip install "anti-surto>=1.1" "auditoria-sentinela>=2.3"
       - name: Rodar a suite de testes
         run: python testes_conexao_viva.py
       - name: Construir o pacote
