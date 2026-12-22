@@ -2,7 +2,7 @@
 
 # Conexão Viva
 
-[![prova semanal](https://img.shields.io/badge/prova%20semanal-ver%20a%20%C3%BAltima-brightgreen)](https://github.com/gazzire/conexao-viva/blob/prova-semanal/provas/ULTIMA.md) [![PyPI](https://img.shields.io/pypi/v/conexao-viva)](https://pypi.org/project/conexao-viva/)
+[![última prova](https://img.shields.io/badge/prova-ver%20a%20%C3%BAltima-brightgreen)](https://github.com/gazzire/conexao-viva/blob/prova-semanal/provas/ULTIMA.md) [![PyPI](https://img.shields.io/pypi/v/conexao-viva)](https://pypi.org/project/conexao-viva/)
 
 Interligador de aplicativos.
 
@@ -10,7 +10,7 @@ Interligador de aplicativos.
 pip install conexao-viva
 ```
 
-Toda segunda-feira uma prova datada roda contra o código real e fica publicada neste repositório: [última prova semanal](https://github.com/gazzire/conexao-viva/blob/prova-semanal/provas/ULTIMA.md). Se algo quebrar, a prova diz FALHOU em público. A Conexão Viva passa a resposta pelos portões declarados e entrega um veredito só: SAIU ou VOLTA, com o nome do portão que segurou e a instrução de refazer mínima.
+Os testes rodam a cada mudança no código. Quando o dono dá o start, uma prova datada fica publicada neste repositório: [última prova](https://github.com/gazzire/conexao-viva/blob/prova-semanal/provas/ULTIMA.md). Se algo quebrar, a prova diz FALHOU em público. A Conexão Viva passa a resposta pelos portões declarados e entrega um veredito só: SAIU ou VOLTA, com o nome do portão que segurou e a instrução de refazer mínima.
 
 Os aplicativos continuam separados. Nenhum portão importa o outro, nenhum conhece o outro por dentro. O cruzamento acontece só por veredito em arquivo, e quem faz a travessia é a Conexão Viva.
 
@@ -21,6 +21,12 @@ Anti Surto, o portão da obediência. Confere se a resposta seguiu o escopo, seg
 Auditoria Sentinela, o portão da prova. Confere se o fato está provado: número, data, preço, link e ação anunciada precisam de evidência e autorização. Fato sem fonte volta para correção.
 
 A ordem protege o custo. Primeiro o Anti Surto, rápido e determinístico. Se ele segurar, para aí: não faz sentido auditar a prova de uma resposta que já fugiu do trilho. Se ele aprovar e a resposta carregar fato, a Conexão Viva monta o pacote da Sentinela a partir do pacote original e do veredito do Anti Surto, e roda o segundo portão. Resposta sem fato para provar não paga o segundo portão: a Sentinela fica registrada como não chamada, com o motivo.
+
+## Quanto os dois acertam juntos
+
+Medido em 22/12/2026 com 36 respostas comuns de atendimento, escritas depois de fechar o código: de 22 para 31 acertos. Respostas certas liberadas: de 12 para 15 em 18. Respostas erradas barradas: de 10 para 16 em 18. Para isso o Anti Surto precisa devolver `frases_sustentadas` no veredito; com versão antiga, vale o comportamento anterior.
+
+Os dois portões conferem texto. Para código de programa, a prova é teste rodando.
 
 ## O contrato de veredito
 

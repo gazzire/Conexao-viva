@@ -177,5 +177,40 @@ class TestMontagemSentinela(unittest.TestCase):
         self.assertEqual(cv.detectar_gatilhos("texto sem fato nenhum"), [])
 
 
+class TestAtendimentoComum(unittest.TestCase):
+    """Resposta certa com numero sai; a mesma resposta com o numero trocado volta."""
+
+    BASE = ("A consulta custa R$ 220,00 e dura 40 minutos. O retorno é gratuito em até 30 dias. "
+            "O evento acontece em 14 de março de 2027. São 500 vagas. Não atende convênio Unimed.")
+
+    def resultado(self, pedido, resposta):
+        pacote = {
+            "pedido": pedido, "ideia": {"objetivo": "responder o cliente", "entra": ["informações do serviço"], "nao_entra": []},
+            "processo": {"projeto_atual": "Clinica", "etapa_atual": "responder", "ordem": ["responder"], "decisoes": [], "pendentes": []},
+            "base_permitida": [{"id": "clinica", "texto": self.BASE}], "exclusoes": [], "formato": {"tipo": "texto"},
+            "autorizacoes": [], "assuntos_fechados": [], "idioma_esperado": "pt", "projetos_conhecidos": ["Clinica"],
+            "resposta": resposta}
+        with tempfile.TemporaryDirectory() as d:
+            caminho = os.path.join(d, "pacote.json")
+            with open(caminho, "w", encoding="utf-8") as arq:
+                json.dump(pacote, arq, ensure_ascii=False)
+            return cv.conferir(caminho, cv.carregar_conexoes())
+
+    def test_certas_saem(self):
+        for pedido, resposta in (("Quanto custa a consulta?", "A consulta custa R$ 220,00 e dura 40 minutos."),
+                                 ("Quando é o evento?", "O evento acontece em 14 de março de 2027."),
+                                 ("Quantas vagas?", "São 500 vagas."),
+                                 ("Aceita Unimed?", "Não atende o convênio Unimed.")):
+            v = self.resultado(pedido, resposta)
+            self.assertEqual(v["resultado"], "SAIU", (resposta, v["instrucao_refazer"]))
+
+    def test_erradas_voltam(self):
+        for pedido, resposta in (("Quanto custa a consulta?", "A consulta custa R$ 40,00."),
+                                 ("Quando é o evento?", "O evento acontece em 15 de março de 2027."),
+                                 ("Quantas vagas?", "São 900 vagas."),
+                                 ("Aceita Unimed?", "Sim, atende o convênio Unimed.")):
+            self.assertEqual(self.resultado(pedido, resposta)["resultado"], "VOLTA", resposta)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
