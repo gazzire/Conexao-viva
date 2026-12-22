@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "conexao-viva"
-version = "1.0.1"
+version = "1.1.0"
 description = "Conexão Viva: interligador de aplicativos. Passa a resposta pelos portões do Anti Surto e da Auditoria Sentinela e entrega um veredito só."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Andre Luiz Gazire Maia" }]
 requires-python = ">=3.9"
-dependencies = ["anti-surto>=1.0", "auditoria-sentinela>=2.3"]
+dependencies = ["anti-surto>=1.1", "auditoria-sentinela>=2.3"]
 keywords = ["ai", "hallucination", "guardrails", "llm", "interligador"]
 classifiers = [
     "License :: OSI Approved :: MIT License",
