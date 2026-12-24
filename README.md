@@ -1,53 +1,55 @@
 ![Conexão Viva](capa-conexao.gif)
 
-# Conexão Viva
+<a href="README.pt-BR.md"><img src="https://img.shields.io/badge/Ler%20em-Portugu%C3%AAs-009c3b?style=for-the-badge" alt="Ler em Português"></a>
 
-[![última prova](https://img.shields.io/badge/prova-ver%20a%20%C3%BAltima-brightgreen)](https://github.com/gazzire/conexao-viva/blob/prova-semanal/provas/ULTIMA.md) [![PyPI](https://img.shields.io/pypi/v/conexao-viva)](https://pypi.org/project/conexao-viva/)
+# Conexão Viva (Live Connection)
 
-Interligador de aplicativos.
+[![latest proof](https://img.shields.io/badge/proof-see%20the%20latest-brightgreen)](https://github.com/gazzire/conexao-viva/blob/prova-semanal/provas/ULTIMA.md) [![PyPI](https://img.shields.io/pypi/v/conexao-viva)](https://pypi.org/project/conexao-viva/)
+
+Application connector. The tool works in Portuguese.
 
 ```
 pip install conexao-viva
 ```
 
-Os testes rodam a cada mudança no código. Quando o dono dá o start, uma prova datada fica publicada neste repositório: [última prova](https://github.com/gazzire/conexao-viva/blob/prova-semanal/provas/ULTIMA.md). Se algo quebrar, a prova diz FALHOU em público. A Conexão Viva passa a resposta pelos portões declarados e entrega um veredito só: SAIU ou VOLTA, com o nome do portão que segurou e a instrução de refazer mínima.
+The tests run on every code change. When the owner presses start, a dated proof is published in this repository: [latest proof](https://github.com/gazzire/conexao-viva/blob/prova-semanal/provas/ULTIMA.md). If something breaks, the proof says FALHOU (failed) in public. Conexão Viva runs the answer through the declared gates and returns a single verdict: SAIU (goes out) or VOLTA (goes back), with the name of the gate that held it and the minimal instruction to redo it.
 
-Os aplicativos continuam separados. Nenhum portão importa o outro, nenhum conhece o outro por dentro. O cruzamento acontece só por veredito em arquivo, e quem faz a travessia é a Conexão Viva.
+The applications stay separate. No gate imports another, none knows another's internals. They meet only through verdicts in files, and Conexão Viva is what carries them across.
 
-## Os dois portões
+## The two gates
 
-Anti Surto, o portão da obediência. Confere se a resposta seguiu o escopo, seguiu a ideia e não fugiu do processo: quantidade pedida, item fora da lista, etapa fora da ordem, ação sem ordem, assunto fechado. Se fugiu, segura antes de a resposta sair, aponta o trecho e manda refazer dentro do trilho.
+Anti Surto, the obedience gate. Checks whether the answer followed the scope, followed the idea and did not stray from the process: requested quantity, item outside the list, step out of order, action without an order, closed subject. If it strayed, it holds the answer before it goes out, points to the passage and asks for it to be redone on track.
 
-Auditoria Sentinela, o portão da prova. Confere se o fato está provado: número, data, preço, link e ação anunciada precisam de evidência e autorização. Fato sem fonte volta para correção.
+Auditoria Sentinela, the proof gate. Checks whether the fact is proven: number, date, price, link and announced action need evidence and authorization. A fact without a source goes back for correction.
 
-A ordem protege o custo. Primeiro o Anti Surto, rápido e determinístico. Se ele segurar, para aí: não faz sentido auditar a prova de uma resposta que já fugiu do trilho. Se ele aprovar e a resposta carregar fato, a Conexão Viva monta o pacote da Sentinela a partir do pacote original e do veredito do Anti Surto, e roda o segundo portão. Resposta sem fato para provar não paga o segundo portão: a Sentinela fica registrada como não chamada, com o motivo.
+The order protects cost. First Anti Surto, fast and deterministic. If it holds, it stops there: there is no point auditing the proof of an answer that already went off track. If it approves and the answer carries a fact, Conexão Viva builds the Sentinela package from the original package and the Anti Surto verdict, and runs the second gate. An answer with no fact to prove does not pay for the second gate: Sentinela is recorded as not called, with the reason.
 
-## Quanto os dois acertam juntos
+## How accurate the two are together
 
-Medido em 22/12/2026 com 36 respostas comuns de atendimento, escritas depois de fechar o código: de 22 para 31 acertos. Respostas certas liberadas: de 12 para 15 em 18. Respostas erradas barradas: de 10 para 16 em 18. Para isso o Anti Surto precisa devolver `frases_sustentadas` no veredito; com versão antiga, vale o comportamento anterior.
+Measured on December 22, 2026 with 36 ordinary customer service answers, written after the code was closed: from 22 to 31 correct decisions. Right answers released: from 12 to 15 out of 18. Wrong answers blocked: from 10 to 16 out of 18. For this, Anti Surto must return `frases_sustentadas` in its verdict; with an old version, the previous behavior applies.
 
-Os dois portões conferem texto. Para código de programa, a prova é teste rodando.
+Both gates check text. For program code, the proof is a running test.
 
-## O contrato de veredito
+## The verdict contract
 
-A entrada é o pacote fechado do Anti Surto, em JSON: pedido, ideia, processo, base_permitida, exclusoes, formato, autorizacoes e a resposta candidata.
+The input is Anti Surto's closed package, in JSON: pedido, ideia, processo, base_permitida, exclusoes, formato, autorizacoes and the candidate answer.
 
-A saída é o veredito combinado, em JSON:
+The output is the combined verdict, in JSON:
 
-- resultado: SAIU ou VOLTA.
-- portao_que_segurou: o nome do portão que segurou, ou nulo quando a resposta sai.
-- versoes: a versão da Conexão Viva, o comando usado em cada portão, a soma de conferência do pacote e a versão lida da saída da Sentinela. A prova diz exatamente contra o que a resposta foi conferida.
-- vereditos: o veredito completo do Anti Surto e o resumo da Sentinela, ou o registro de não chamada com o motivo.
-- instrucao_refazer: só o trecho que fugiu, a regra quebrada e a linha do escopo, para corrigir o ponto sem reescrever o resto.
-- gatilhos_detectados: os gatilhos de fato encontrados na resposta.
+- resultado: SAIU or VOLTA.
+- portao_que_segurou: the name of the gate that held it, or null when the answer goes out.
+- versoes: the Conexão Viva version, the command used for each gate, the package checksum and the version read from Sentinela's output. The proof says exactly what the answer was checked against.
+- vereditos: Anti Surto's full verdict and Sentinela's summary, or the not-called record with the reason.
+- instrucao_refazer: only the passage that strayed, the broken rule and the line of the scope, to fix that point without rewriting the rest.
+- gatilhos_detectados: the fact triggers found in the answer.
 
-Código de saída: 0 quando a resposta sai, 1 quando volta, 2 erro de uso.
+Exit code: 0 when the answer goes out, 1 when it goes back, 2 usage error.
 
-O registro de conferências guarda só hora, resultado, portão e soma de conferência do pacote, nunca o conteúdo da resposta.
+The check log stores only time, result, gate and package checksum, never the content of the answer.
 
-## Como interligar um aplicativo novo
+## Connecting a new application
 
-Os portões moram no arquivo conexoes.json, que é dado, sem código:
+The gates live in the conexoes.json file, which is data, with no code:
 
 ```json
 {
@@ -58,21 +60,21 @@ Os portões moram no arquivo conexoes.json, que é dado, sem código:
 }
 ```
 
-Um aplicativo futuro entra como linha nova nessa lista, sem mudar código. O portão genérico recebe o caminho do pacote como último argumento: código de saída 0 aprova, qualquer outro segura. Se ele imprimir um veredito em JSON com instrucao_refazer, a Conexão Viva repassa a instrução no veredito combinado.
+A future application comes in as a new line in this list, without changing code. The generic gate receives the package path as the last argument: exit code 0 approves, any other holds. If it prints a JSON verdict with instrucao_refazer, Conexão Viva passes the instruction on in the combined verdict.
 
-O gatilho decide quando o portão roda: sempre, ou fato, quando a resposta carrega número, data, preço, link ou ação anunciada.
+The trigger (gatilho) decides when the gate runs: sempre (always), or fato (fact), when the answer carries a number, date, price, link or announced action.
 
-A resolução de comando segue esta ordem: a variável de ambiente CONEXAO_VIVA_<NOME>, com o nome do portão em maiúsculas; o comando declarado no conexoes.json; e, quando o nome simples não existe no caminho, o arquivo irmão conhecido da suíte, rodado com o interpretador atual.
+Command resolution follows this order: the environment variable CONEXAO_VIVA_<NAME>, with the gate name in capitals; the command declared in conexoes.json; and, when the plain name is not on the path, the known sibling file of the suite, run with the current interpreter.
 
-## Instalação
+## Installation
 
 ```
 pip install conexao-viva
 ```
 
-A instalação traz os dois portões da suíte como dependências: anti-surto e auditoria-sentinela. Quem quiser um portão só, instala só ele.
+The installation brings the suite's two gates as dependencies: anti-surto and auditoria-sentinela. If you want just one gate, install only that one.
 
-## Uso
+## Usage
 
 ```
 conexao-viva pacote.json
@@ -81,18 +83,18 @@ conexao-viva pacote.json --registro registro.jsonl
 conexao-viva pacote.json --sem-registro
 ```
 
-Os exemplos da pasta exemplos mostram os três cenários: obedeceu mas errou o fato, a Sentinela segura; acertou o fato mas fugiu do trilho, o Anti Surto segura e a Sentinela nem é chamada; passou nos dois, a resposta sai. O exemplo sem_fato.json mostra a resposta sem fato pulando o segundo portão.
+The examples in the exemplos folder show the three scenarios: obeyed but got the fact wrong, Sentinela holds; got the fact right but went off track, Anti Surto holds and Sentinela is not even called; passed both, the answer goes out. The example sem_fato.json shows an answer with no fact skipping the second gate.
 
-## Prova
+## Proof
 
-A suíte testes_conexao_viva.py cobre os três cenários, a resposta sem fato, as versões registradas, um portão genérico novo entrando só pelo conexoes.json, os códigos de saída e o registro sem conteúdo.
+The testes_conexao_viva.py suite covers the three scenarios, the answer with no fact, the recorded versions, a new generic gate added only through conexoes.json, the exit codes and the log without content.
 
 ```
 python testes_conexao_viva.py
 ```
 
-## Limites declarados
+## Stated limits
 
-A montagem do pacote da Sentinela vincula número a evidência pelo rótulo: até 4 palavras antes do número, casando com o segmento extraído da base. Número sem rótulo que case fica descoberto de propósito, e a Sentinela segura. A Conexão Viva não inventa evidência: ela monta o pacote a partir da base permitida e do veredito do Anti Surto, e quem julga a prova é a Sentinela.
+Building the Sentinela package links a number to evidence by its label: up to 4 words before the number, matched against the segment extracted from the base. A number with no matching label is deliberately left uncovered, and Sentinela holds it. Conexão Viva does not invent evidence: it builds the package from the allowed base and the Anti Surto verdict, and Sentinela is the one that judges the proof.
 
-A Conexão Viva é só biblioteca padrão do Python, sem rede no caminho padrão, sem conta e sem custo. Licença MIT.
+Conexão Viva uses only the Python standard library, with no network on the default path, no account and no cost. MIT license.
