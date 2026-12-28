@@ -1,11 +1,12 @@
-# Prova semanal da Conexao Viva: FUNCIONANDO
+# Prova de Conexao Viva: FUNCIONANDO
 
-Data: 2026-12-21, 14:53 (horario de Brasilia).
-Origem desta execucao: execucao local da conversa GitHub, primeira prova do repositorio no combinado semanal.
+Data: 2026-12-28, 14:58 (horario de Brasilia).
+Codigo provado: commit `56a6d76c7017035e2b5e6dfd3e8fd92f03763f6a` do main.
+Execucao: https://github.com/gazzire/Conexao-viva/actions/runs/52352970951
 
-| Verificacao | Resultado |
-| --- | --- |
-| Suite de testes do ramo principal | 12 testes executados, todos aprovados, com os portoes instalados do indice de pacotes |
-| Pacote no indice de pacotes | conexao-viva 1.0.0 no ar, instalando junto anti-surto e auditoria-sentinela |
+```
+----------------------------------------------------------------------
+Ran 14 tests in 2.100s
 
-Alcance desta prova: suite de testes do repositorio rodada contra o codigo real do ramo principal nesta data, com os portoes instalados do indice de pacotes. Se algo falhar, esta pagina diz FALHOU. Nenhum numero aqui e escrito a mao.
+OK
+```
